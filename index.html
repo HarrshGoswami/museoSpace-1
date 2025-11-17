@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>MuseoSpace — Virtual Art Exhibition Experience</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;700&family=Inter:wght@300;400;500;600&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <div class="noise-overlay" aria-hidden="true"></div>
+    <header class="lobby" id="lobby" role="banner">
+      <div class="lobby__content">
+        <p class="eyebrow">MuseoSpace</p>
+        <h1>Virtual Art Exhibition Experience</h1>
+        <p class="lede">
+          Wander through a cinematic, scroll-driven journey curated for modern art
+          enthusiast. Immerse, interact, reflect.
+        </p>
+        <div class="lobby__actions">
+          <button class="btn primary" id="startTour">Start the Tour</button>
+          <button class="btn ghost" id="toggleAudio" aria-pressed="false">
+            Play Ambient Score
+          </button>
+        </div>
+      </div>
+      <div class="ambient-shapes" aria-hidden="true">
+        <span></span>
+        <span></span>
+        <span></span>
+        <span></span>
+      </div>
+      <audio id="ambientAudio" loop>
+        <source src="https://cdn.pixabay.com/download/audio/2021/09/28/audio_fce61b47be.mp3?filename=ambient-piano-9827.mp3" type="audio/mpeg" />
+      </audio>
+    </header>
+
+    <main>
+      <section class="gallery" id="gallery" aria-label="Gallery walkthrough">
+        <div class="gallery__header">
+          <p class="eyebrow">Page 2</p>
+          <h2>Gallery Walkthrough</h2>
+          <p>Scroll or use navigation to explore curated collections.</p>
+        </div>
+        <div class="gallery__viewport">
+          <button class="nav-btn" id="prevCollection" aria-label="Previous collection">
+            &larr;
+          </button>
+          <div class="gallery__collections" id="collectionsTrack"></div>
+          <button class="nav-btn" id="nextCollection" aria-label="Next collection">
+            &rarr;
+          </button>
+        </div>
+        <div class="progress" role="progressbar" aria-valuemin="1" aria-valuemax="3" aria-valuenow="1">
+          <span id="progressIndicator"></span>
+        </div>
+        <div class="gallery__meta">
+          <p id="collectionLabel">Collection 1 of 5 — Loading...</p>
+          <div class="gallery__tags" id="collectionTags" aria-label="Collection tags"></div>
+        </div>
+      </section>
+
+      <section class="focus" id="focus" aria-live="polite">
+        <div class="focus__header">
+          <p class="eyebrow">Page 3</p>
+          <h2>Artwork Focus</h2>
+          <p>Select an artwork to reveal curator notes and details.</p>
+        </div>
+        <div class="focus__grid" id="focusGrid"></div>
+      </section>
+
+      <section class="reflection" id="reflection">
+        <div class="reflection__header">
+          <p class="eyebrow">Page 4</p>
+          <h2>Visitor Reflection &amp; Feedback</h2>
+          <p>Share your impressions and mark a favorite piece.</p>
+        </div>
+        <form id="feedbackForm" novalidate>
+          <fieldset>
+            <legend>Your Details</legend>
+            <label>
+              Name
+              <input type="text" name="name" required placeholder="Alex Rivera" />
+            </label>
+            <label>
+              Email
+              <input type="email" name="email" required placeholder="alex@email.com" />
+            </label>
+          </fieldset>
+
+          <fieldset>
+            <legend>Exhibition Feedback</legend>
+            <label>
+              Message
+              <textarea name="message" rows="4" placeholder="Share what moved you..."></textarea>
+            </label>
+            <label>
+              Rating
+              <input type="range" name="rating" min="1" max="5" value="4" />
+            </label>
+            <label>
+              Favorite Artwork
+              <select name="favorite" id="favoriteSelect"></select>
+            </label>
+          </fieldset>
+          <div class="form-actions">
+            <button class="btn primary" type="submit">Submit Reflection</button>
+            <button class="btn ghost" type="button" id="restartTour">Restart Tour</button>
+          </div>
+        </form>
+      </section>
+    </main>
+
+    <div class="modal" id="artModal" aria-hidden="true" role="dialog" aria-modal="true">
+      <div class="modal__content" role="document">
+        <button class="modal__close" id="closeModal" aria-label="Close">&times;</button>
+        <img id="modalImage" alt="" />
+        <div class="modal__details">
+          <h3 id="modalTitle"></h3>
+          <p id="modalMeta"></p>
+          <p id="modalMedium"></p>
+          <p id="modalNotes"></p>
+        </div>
+      </div>
+    </div>
+
+    <div class="modal" id="thankYouModal" role="dialog" aria-modal="true" aria-hidden="true">
+      <div class="modal__content modal__content--compact" role="document">
+        <button class="modal__close" id="closeThankYouModal" aria-label="Close">&times;</button>
+        <div class="modal__details">
+          <p class="eyebrow">Reflection submitted</p>
+          <h3>Thank you for sharing</h3>
+          <p id="thankYouMessage"></p>
+          <button class="btn primary" id="confirmThankYou">Continue exploring</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="toast" id="thankYouToast" aria-live="assertive">
+      <p id="toastMessage"></p>
+      <button class="btn link" id="shareTour">Share tour</button>
+    </div>
+
+    <script src="script.js" defer></script>
+  </body>
+</html>
+
